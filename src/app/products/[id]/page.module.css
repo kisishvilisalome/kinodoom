@@ -1,0 +1,46 @@
+.mainCont {
+  max-width: var(--global-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 90vh;
+}
+
+.productCont {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  span {
+    font-weight: 800;
+    font-size: 42px;
+  }
+}
+
+.imgCont {
+  width: 50%;
+}
+
+.productImage {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+}
+
+.productInfoCont {
+  width: 50%;
+  padding-right: 10px;
+}
+
+@media (max-width: 637px) {
+  .productCont {
+    flex-direction: column;
+  }
+  .imgCont {
+    width: 90%;
+  }
+  .productInfoCont {
+    width: 90%;
+  }
+}
