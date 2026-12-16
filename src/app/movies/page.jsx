@@ -33,16 +33,16 @@ const ProductPage = async ({ params, searchParams }) => {
 
   return (
     <main className={styles.mainCont}>
-      <h1>Product List:</h1>
+      <h1>Movies & TV Shows</h1>
       <div className={styles.productListCont}>
-        {parsedData?.map((product, index, array) => {
+        {parsedData?.map((product) => {
           return (
             <ProductCard
               key={product.id}
               title={product.title}
               id={product.id}
               imageUrl={product.image}
-              price={product.price}
+              imdbRating={product.imdbRating}
             />
           );
         })}

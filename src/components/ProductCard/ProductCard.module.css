@@ -1,15 +1,53 @@
 .productCard {
-  max-width: 250px;
-  max-height: 355px;
-  overflow: hidden;
   cursor: pointer;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(111, 207, 151, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
-.infoCont {
-  display: flex;
-  justify-content: space-between;
+.productCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #6fcf97;
+  box-shadow: 0 15px 35px rgba(46, 139, 87, 0.4);
+}
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
 }
 
 .productImage {
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.productCard:hover .productImage {
+  transform: scale(1.06);
+}
+
+.ratingBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(2, 26, 15, 0.85);
+  border: 1px solid #2e8b57;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.infoCont {
+  padding: 12px 14px 16px;
+}
+
+.infoCont h3 {
+  font-size: 22px;
+  line-height: 1.2;
 }

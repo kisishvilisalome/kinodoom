@@ -1,70 +1,105 @@
 .mainCont {
   max-width: var(--global-max-width);
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  height: 90vh;
+  padding: 50px 20px 20px;
 }
 
 .productCont {
-  width: 100%;
   display: flex;
-  align-items: center;
-  gap: 20px;
-  /* span {
-    font-weight: 800;
-    font-size: 42px;
-  } */
+  align-items: flex-start;
+  gap: 50px;
 }
 
 .imgCont {
-  width: 50%;
+  width: 40%;
+  flex-shrink: 0;
 }
 
 .productImage {
   width: 100%;
   height: auto;
-  max-height: 500px;
-  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+  transform: perspective(900px) rotateY(6deg);
+  transition: transform 0.4s;
+}
+
+.productImage:hover {
+  transform: perspective(900px) rotateY(0deg);
 }
 
 .productInfoCont {
-  width: 50%;
-  padding-right: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-@media (max-width: 637px) {
-  .productCont {
-    flex-direction: column;
-  }
-  .imgCont {
-    width: 90%;
-  }
-  .productInfoCont {
-    width: 90%;
-  }
+.productInfoCont h2 {
+  font-size: 56px;
+  line-height: 1.05;
 }
 
+.productInfoCont p {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.productInfoCont > .genreTag {
+  align-self: flex-start;
+}
+
+.genres,
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 .genreTag {
   padding: 4px 12px;
   border-radius: 20px;
   background-color: #0f5132;
+  border: 1px solid #2e8b57;
   font-size: 14px;
 }
 
 .ratings span {
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: 1px solid #2e8b57;
-  border-radius: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .reviewsCont {
   margin-top: 20px;
 }
 
+.reviewsCont h3 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
 .review {
   margin-bottom: 12px;
-  padding: 10px;
+  padding: 12px 14px;
   border-left: 3px solid #2e8b57;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0 10px 10px 0;
+}
+
+@media (max-width: 800px) {
+  .productCont {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .imgCont {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .productInfoCont {
+    width: 100%;
+  }
 }

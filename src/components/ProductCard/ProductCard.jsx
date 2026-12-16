@@ -4,7 +4,7 @@ import styles from "./ProductCard.module.css";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-const ProductCard = ({ title, id, imageUrl, price }) => {
+const ProductCard = ({ title, id, imageUrl, imdbRating }) => {
   const router = useRouter();
   const [loadError, setLoadError] = useState(false);
 
@@ -13,18 +13,22 @@ const ProductCard = ({ title, id, imageUrl, price }) => {
       className={styles.productCard}
       onClick={() => router.push(`/movies/${id}`)}
     >
-      <Image
-        src={loadError ? "/image-placeholder.png" : imageUrl}
-        alt="Product Image"
-        width={250}
-        height={300}
-        loading="eager"
-        className={styles.productImage}
-        onError={() => setLoadError(true)}
-      />
+      <div className={styles.imageWrap}>
+        <Image
+          src={loadError ? "/image-placeholder.png" : imageUrl}
+          alt={title}
+          width={250}
+          height={375}
+          loading="eager"
+          className={styles.productImage}
+          onError={() => setLoadError(true)}
+        />
+        <span className={styles.ratingBadge}>
+          {imdbRating ? `⭐ ${imdbRating}` : "Soon"}
+        </span>
+      </div>
       <div className={styles.infoCont}>
         <h3>{title}</h3>
-        <span>{price + "₾"}</span>
       </div>
     </div>
   );

@@ -1,18 +1,17 @@
 .mainCont {
   max-width: var(--global-max-width);
-  width: 100%;
-  display: flex;
-  flex-direction: column;
   margin: 0 auto;
-  h1 {
-    text-align: center;
-  }
+  padding: 40px 20px 20px;
+}
+
+.mainCont h1 {
+  font-size: 60px;
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .productListCont {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
 }
