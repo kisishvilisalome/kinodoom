@@ -28,11 +28,11 @@ const linksArray = [
     path: "/about",
   },
   {
-    title: "Products",
-    path: "/products",
+    title: "Movies",
+    path: "/movies",
   },
   {
-    title: "CRUD",
+    title: "Manage",
     path: "/crud",
   },
 ];

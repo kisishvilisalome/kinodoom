@@ -11,7 +11,7 @@ const ProductCard = ({ title, id, imageUrl, price }) => {
   return (
     <div
       className={styles.productCard}
-      onClick={() => router.push(`/products/${id}`)}
+      onClick={() => router.push(`/movies/${id}`)}
     >
       <Image
         src={loadError ? "/image-placeholder.png" : imageUrl}
