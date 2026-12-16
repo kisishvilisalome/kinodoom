@@ -48,13 +48,16 @@ export async function DELETE(req) {
 
 export async function PUT(req) {
   try {
-    const { id, title, description, category, price, image } = await req.json();
+    const { id, title, description, category, genres, year, imdbRating, rottenTomatoes, image } = await req.json();
 
     const result = await editProduct(id, {
       title,
       description,
       category,
-      price,
+      genres,
+      year,
+      imdbRating,
+      rottenTomatoes,
       image,
     });
 

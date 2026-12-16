@@ -6,56 +6,88 @@ const Crud = () => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
-  const [price, setPrice] = useState("");
+  const [genres, setGenres] = useState("");
+  const [year, setYear] = useState("");
+  const [imdbRating, setImdbRating] = useState("");
+  const [rottenTomatoes, setRottenTomatoes] = useState("");
   const [image, setImage] = useState("");
   const [id, setId] = useState("");
+  const [message, setMessage] = useState("");
 
-  const createProduct = async () => {
-    const response = await fetch(`${process.env.API_BASE_URL}/api/products`, {
+  
+  const buildMovie = () => ({
+    title,
+    description,
+    category,
+    genres: genres
+      .split(",")
+      .map((genre) => genre.trim())
+      .filter((genre) => genre !== ""),
+    year: year === "" ? null : Number(year),
+    imdbRating: imdbRating === "" ? null : Number(imdbRating),
+    rottenTomatoes: rottenTomatoes === "" ? null : Number(rottenTomatoes),
+    image,
+  });
+
+  const showResult = async (response) => {
+    const finalResponseFromApi = await response.json();
+    setMessage(
+      finalResponseFromApi.message ||
+        (response.ok ? "Done!" : "Something went wrong")
+    );
+  };
+
+  const createMovie = async () => {
+    const response = await fetch("/api/products", {
       method: "POST",
-      body: JSON.stringify({ title, description, category, price, image, id }),
-      headers: {"Content-Type":"application/json"}
+      body: JSON.stringify({
+        ...buildMovie(),
+        image: image || "/image-placeholder.png",
+        reviews: [],
+      }),
+      headers: { "Content-Type": "application/json" },
     });
 
-    const finalResponseFromApi = await response.json();
-    console.log(finalResponseFromApi);
+    await showResult(response);
   };
 
-  const updateProduct = async () => {
-    const response = await fetch(`${process.env.API_BASE_URL}/api/products`, {
+  const updateMovie = async () => {
+    const response = await fetch("/api/products", {
       method: "PUT",
-      body: JSON.stringify({ id, title, description, category, price, image }),
+      body: JSON.stringify({ id: Number(id), ...buildMovie() }),
+      headers: { "Content-Type": "application/json" },
     });
 
-    const finalResponseFromApi = await response.json();
-    console.log(finalResponseFromApi);
+    await showResult(response);
   };
 
-  const deleteProduct = async () => {
-    const response = await fetch(`${process.env.API_BASE_URL}/api/products?id=${id}`, {
-      method: "DELETE"
+  const deleteMovie = async () => {
+    const response = await fetch(`/api/products?id=${id}`, {
+      method: "DELETE",
     });
 
-    const finalResponseFromApi = await response.json();
-    console.log(finalResponseFromApi);
+    await showResult(response);
   };
 
-  const submitProduct = async () => {
-    await createProduct();
+  const submitMovie = async () => {
+    await createMovie();
     setTitle("");
     setDescription("");
     setCategory("");
+    setGenres("");
+    setYear("");
+    setImdbRating("");
+    setRottenTomatoes("");
     setImage("");
-    setPrice("");
   };
 
   return (
     <main className={styles.mainCont}>
-      <label htmlFor="title">Product Title:</label>
+      <label htmlFor="title">Movie Title:</label>
       <input
         value={title}
         type="text"
-        name="product title"
+        name="movie title"
         id="title"
         placeholder="title"
         onChange={(e) => setTitle(e.target.value)}
@@ -63,47 +95,70 @@ const Crud = () => {
       <input
         value={description}
         type="text"
-        name="product description"
+        name="movie description"
         placeholder="description"
         onChange={(e) => setDescription(e.target.value)}
       />
       <input
         value={category}
         type="text"
-        name="product category"
-        placeholder="category"
+        name="movie category"
+        placeholder="main category (for example Action)"
         onChange={(e) => setCategory(e.target.value)}
       />
       <input
-        value={price}
+        value={genres}
         type="text"
-        name="price"
-        placeholder="price"
-        onChange={(e) => setPrice(Number(e.target.value))}
+        name="genres"
+        placeholder="genres separated by commas (Action, Sci-Fi)"
+        onChange={(e) => setGenres(e.target.value)}
+      />
+      <input
+        value={year}
+        type="number"
+        name="year"
+        placeholder="year"
+        onChange={(e) => setYear(e.target.value)}
+      />
+      <input
+        value={imdbRating}
+        type="number"
+        step="0.1"
+        name="imdb rating"
+        placeholder="IMDb rating"
+        onChange={(e) => setImdbRating(e.target.value)}
+      />
+      <input
+        value={rottenTomatoes}
+        type="number"
+        name="rotten tomatoes"
+        placeholder="Rotten Tomatoes %"
+        onChange={(e) => setRottenTomatoes(e.target.value)}
       />
       <input
         value={image}
         type="text"
         name="image"
-        placeholder="product image url"
+        placeholder="poster path (for example /posters/doomsday.jpg)"
         onChange={(e) => setImage(e.target.value)}
       />
       <input
         value={id}
         type="number"
         name="id"
-        placeholder="id to edit product"
-        onChange={(e) => setId(Number(e.target.value))}
+        placeholder="id to edit or delete movie"
+        onChange={(e) => setId(e.target.value)}
       />
-      <button className={styles.btn} onClick={submitProduct}>
-        Submit new Product
+      <button className={styles.btn} onClick={submitMovie}>
+        Submit new Movie
       </button>
-      <button className={styles.btn} onClick={updateProduct}>
-        Update Specific Product
+      <button className={styles.btn} onClick={updateMovie}>
+        Update Specific Movie
       </button>
-      <button className={styles.btn} onClick={deleteProduct}>
-        Delete Specific Product
+      <button className={styles.btn} onClick={deleteMovie}>
+        Delete Specific Movie
       </button>
+      {message && <p>{message}</p>}
     </main>
   );
 };
