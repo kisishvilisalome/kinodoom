@@ -1,3 +1,52 @@
+.mainCont {
+  max-width: var(--global-max-width);
+  margin: 0 auto;
+  padding: 60px 20px 20px;
+  text-align: center;
+}
+
 .title {
-  background-color: chartreuse;
+  font-size: 72px;
+  color: #6fcf97;
+  margin-bottom: 20px;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.featureCard {
+  padding: 30px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(111, 207, 151, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(46, 139, 87, 0.35);
+}
+
+.icon {
+  font-size: 40px;
+}
+
+.featureCard h3 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.featureCard p {
+  line-height: 1.6;
+  opacity: 0.85;
 }
