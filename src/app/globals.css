@@ -43,3 +43,17 @@ body {
 .notFoundCont {
   margin: 0 auto;
 }
+
+body {
+  min-height: 100vh;
+  color: #e8f5e9;
+  background: linear-gradient(135deg, #021a0f, #0b3d22, #06260f, #0f5132);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
