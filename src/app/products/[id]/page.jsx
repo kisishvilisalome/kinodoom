@@ -8,7 +8,8 @@ const ProductPage = async ({ params }) => {
 
   const response = await fetch(`${process.env.API_BASE_URL}/api/products/${id}`);
   const { title, description, price, image } = await response.json();
-  const isImgOk = await fetch(image);
+  const imgUrl = image.startsWith("http") ? image : `${process.env.API_BASE_URL}${image}`;
+  const isImgOk = await fetch(imgUrl);
 
   return (
     <main className={styles.mainCont}>

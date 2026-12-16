@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "CodeIT",
-  description: "This is our first next.js project",
+  title: "Kinodoom",
+  description: "Movie ratings hub built with Next.js and React. Browse, filter, and rate films.",
 };
 
 const linksArray = [
@@ -26,14 +26,6 @@ const linksArray = [
   {
     title: "About",
     path: "/about",
-  },
-  {
-    title: "Test page",
-    path: "/test-page",
-  },
-  {
-    title: "Todo App",
-    path: "/todo",
   },
   {
     title: "Products",
