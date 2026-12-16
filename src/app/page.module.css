@@ -1,3 +1,30 @@
 .main {
-    height: 90vh;
-}
+    max-width: var(--global-max-width);
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+  
+  .sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+  
+  .sectionHeader h2 {
+    font-size: 40px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  
+  .errorText {
+    text-align: center;
+    opacity: 0.8;
+  }

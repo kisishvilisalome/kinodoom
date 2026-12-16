@@ -10,12 +10,46 @@
   --global-max-width: 1200px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  height: 100%;
-  min-height: 95vh;
-  /* display: flex;
+  min-height: 100vh;
+  display: flex;
   flex-direction: column;
-  justify-content: space-between; */
+  color: #e8f5e9;
+  font-family: var(--font-body), sans-serif;
+  background: linear-gradient(135deg, #021a0f, #0b3d22, #06260f, #0f5132);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+body > main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+a {
+  color: #e8f5e9;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #6fcf97;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .errorCont {
@@ -42,18 +76,4 @@ body {
 
 .notFoundCont {
   margin: 0 auto;
-}
-
-body {
-  min-height: 100vh;
-  color: #e8f5e9;
-  background: linear-gradient(135deg, #021a0f, #0b3d22, #06260f, #0f5132);
-  background-size: 400% 400%;
-  animation: gradientMove 15s ease infinite;
-}
-
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
