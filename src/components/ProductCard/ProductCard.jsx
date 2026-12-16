@@ -24,7 +24,13 @@ const ProductCard = ({ title, id, imageUrl, imdbRating }) => {
           onError={() => setLoadError(true)}
         />
         <span className={styles.ratingBadge}>
-          {imdbRating ? `⭐ ${imdbRating}` : "Soon"}
+          {imdbRating ? (
+            <>
+              <span className={styles.star}>★</span> {imdbRating}
+            </>
+          ) : (
+            "Soon"
+          )}
         </span>
       </div>
       <div className={styles.infoCont}>

@@ -57,7 +57,11 @@ const MoviePage = async ({ params }) => {
             {reviewList.length === 0 && <p>No reviews yet.</p>}
             {reviewList.map((review) => (
               <div key={review.id} className={styles.review}>
-                <strong>{review.name}</strong> {"⭐".repeat(review.stars)}
+                <strong>{review.name}</strong>{" "}
+                <span className={styles.stars}>
+                {"★".repeat(review.stars)}
+                {"☆".repeat(5 - review.stars)}
+              </span>
                 {review.text && <p>{review.text}</p>}
               </div>
             ))}
