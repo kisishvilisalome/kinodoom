@@ -19,7 +19,13 @@ const ReviewForm = ({ movieId }) => {
     });
 
     const result = await response.json();
-    setMessage(result.message);
+    const readOnly = result.message && result.message.includes("read-only");
+
+    setMessage(
+      readOnly
+        ? "Saving is turned off on the hosted site. It works when the project runs locally."
+        : result.message,
+    );
 
     if (response.ok) {
       setName("");

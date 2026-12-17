@@ -31,9 +31,15 @@ const Crud = () => {
 
   const showResult = async (response) => {
     const finalResponseFromApi = await response.json();
-    setMessage(
+    const text =
       finalResponseFromApi.message ||
-        (response.ok ? "Done!" : "Something went wrong")
+      (response.ok ? "Done!" : "Something went wrong");
+    const readOnly = text.includes("read-only") || text.includes("write the data");
+
+    setMessage(
+      readOnly
+        ? "Saving is turned off on the hosted site. It works when the project runs locally."
+        : text,
     );
   };
 
