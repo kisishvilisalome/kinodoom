@@ -23,7 +23,7 @@ export default async function Home() {
   const topRated = [...movies]
     .filter((movie) => movie.imdbRating)
     .sort((a, b) => b.imdbRating - a.imdbRating)
-    .slice(0, 4);
+    .slice(0, 5);
 
   return (
     <main className={styles.main}>

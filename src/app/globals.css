@@ -47,6 +47,7 @@ a:hover {
   color: #6fcf97;
 }
 
+/* no longer using this but i think i'll just leave it here, it was nice learning how gradients work */
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
