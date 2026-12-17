@@ -30,7 +30,8 @@
   font-size: 15px;
 }
 
-.navList .navItem::after {
+/* underline transition code, looked ugly to me but not a delete material, keeping it as a comment instead */
+/* .navList .navItem::after {
   content: "";
   position: absolute;
   left: 0;
@@ -43,7 +44,7 @@
 
 .navList .navItem:hover::after {
   width: 100%;
-}
+} */
 
 @media (max-width: 600px) {
   .headerCont {

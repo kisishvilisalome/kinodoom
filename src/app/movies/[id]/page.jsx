@@ -2,6 +2,7 @@ import { React } from "react";
 import styles from "./page.module.css";
 export const instant = false;
 import Image from "next/image";
+import ReviewForm from "@/components/ReviewForm/ReviewForm";
 
 const MoviePage = async ({ params }) => {
   const { id } = await params;
@@ -65,6 +66,7 @@ const MoviePage = async ({ params }) => {
                 {review.text && <p>{review.text}</p>}
               </div>
             ))}
+            <ReviewForm movieId={id} />
           </div>
         </div>
       </div>

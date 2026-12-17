@@ -6,7 +6,7 @@ function Header({ navigationData }) {
   return (
     <header className={styles.headerCont}>
       <Link href="/" className={`${styles.navItem} ${styles.logo}`}>
-        Kinodoom
+        <h1>KINODOOM</h1>
       </Link>
       <nav className={styles.navCont}>
         <ul className={styles.navList}>
