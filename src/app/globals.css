@@ -78,3 +78,14 @@ a:hover {
 .notFoundCont {
   margin: 0 auto;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(2, 26, 15, 0.75), rgba(2, 26, 15, 0.92)),
+    url("/posters/doom.jpg") center 20% / cover no-repeat;
+}

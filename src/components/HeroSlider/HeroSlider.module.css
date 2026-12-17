@@ -53,7 +53,7 @@
   .tag {
     padding: 4px 12px;
     border-radius: 20px;
-    background: rgba(15, 81, 50, 0.8);
+    background: transparent;
     border: 1px solid #2e8b57;
     font-size: 13px;
   }
