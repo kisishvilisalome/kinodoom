@@ -19,6 +19,13 @@
   letter-spacing: 3px;
   color: #6fcf97;
 }
+.brand a {
+  color: #6fcf97;
+}
+
+.brand a:hover {
+  color: #e8f5e9;
+}
 
 .footerNav {
   display: flex;
@@ -31,3 +38,4 @@
   font-size: 13px;
   opacity: 0.6;
 }
+

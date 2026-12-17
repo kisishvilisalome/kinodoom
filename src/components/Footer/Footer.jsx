@@ -15,7 +15,9 @@ const Footer = () => {
   return (
     <footer className={styles.footerCont}>
       <div className={styles.footerInner}>
-        <h3 className={styles.brand}>Kinodoom</h3>
+        <h3 className={styles.brand}>
+          <Link href="/">Kinodoom</Link>
+        </h3>
         <nav className={styles.footerNav}>
           {footerLinks.map((link) => (
             <Link key={link.path} href={link.path}>
@@ -23,7 +25,7 @@ const Footer = () => {
             </Link>
           ))}
         </nav>
-        <p className={styles.copy}>©Kinodoom | {year}</p>
+        <p className={styles.copy}>©Kinodoom | {year} All Rights Reserved.</p>
       </div>
     </footer>
   );
